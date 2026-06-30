@@ -104,8 +104,8 @@ print(tokenizer.decode(outputs[0], skip_special_tokens=True))
 
 ## 📄 Documentation complète
 
-- [Guide de fine-tuning Colab](medical_project/Readme.md)
-- [Documentation technique du groupe](medical_project/Readme_Group.md)
+- [Guide de fine-tuning Colab](./medical_project/Readme.md)
+- [Documentation technique du groupe](./medical_project/Readme_Group.md)
 
 ---
 
