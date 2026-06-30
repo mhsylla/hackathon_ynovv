@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  triton-server:
+    build:
+      context: ./tritton_server
+      dockerfile: Dockerfile
+    container_name: triton_financial_server
+    ports:
+      - "8000:8000" # HTTP REST API
+      - "8001:8001" # gRPC API
+      - "8002:8002" # Metrics API
+    volumes:
+      - ./model_repository:/opt/tritonserver/model_repository
+    command: ["tritonserver", "--model-repository=/opt/tritonserver/model_repository"]
+    # Optionnel: décommentez si vous utilisez des GPU NVIDIA compatibles
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+    restart: unless-stopped

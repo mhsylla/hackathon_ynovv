@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechCorp Financial Assistant</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Marked.js for markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="url(#logo-grad)" />
+                        <path d="M2 17L12 22L22 17" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="logo-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#6366f1" />
+                                <stop offset="1" stop-color="#10b981" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span>TechCorp <span class="accent-text">AI</span></span>
+                </div>
+            </div>
+            
+            <div class="sidebar-content">
+                <div class="server-status-card">
+                    <div class="status-indicator">
+                        <span class="status-dot" id="status-dot"></span>
+                        <span id="status-text">Vérification de la connexion...</span>
+                    </div>
+                    <div class="server-info">
+                        <small>Serveur : Ollama (Local)</small><br>
+                        <small>Modèle : <code class="model-code">phi3.5-financial</code></small>
+                    </div>
+                </div>
+
+                <div class="suggestions-section">
+                    <h3>💡 Suggestions</h3>
+                    <div class="suggestions-list">
+                        <button class="suggestion-btn" onclick="applySuggestion('Explique-moi le concept de ROI et comment le calculer.')">
+                            📉 Expliquer le ROI
+                        </button>
+                        <button class="suggestion-btn" onclick="applySuggestion('Qu\'est-ce qu\'un ETF et quels sont ses avantages par rapport aux actions individuelles ?')">
+                            📊 C\'est quoi un ETF ?
+                        </button>
+                        <button class="suggestion-btn" onclick="applySuggestion('Quelles sont les différences entre une action (equity) et une obligation (bond) ?')">
+                            ⚖️ Action vs Obligation
+                        </button>
+                        <button class="suggestion-btn" onclick="applySuggestion('Propose-moi un plan de budgétisation d\'entreprise simple pour une startup tech.')">
+                            🏢 Budget pour Startup
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <p>© 2026 TechCorp Industries</p>
+                <span class="version-badge">v1.0.0</span>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-area">
+            <header class="chat-header">
+                <div class="header-title">
+                    <h1>Assistant Financier</h1>
+                    <p>Posez vos questions concernant la finance, le budget et la stratégie économique de TechCorp.</p>
+                </div>
+                <div class="header-actions">
+                    <button id="clear-btn" class="icon-btn" title="Effacer la conversation">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            <line x1="10" y1="11" x2="10" y2="17"></line>
+                            <line x1="14" y1="11" x2="14" y2="17"></line>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat messages container -->
+            <section class="messages-container" id="messages-container">
+                <div class="welcome-message">
+                    <div class="welcome-avatar">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="9" y1="9" x2="15" y2="9"></line>
+                            <line x1="9" y1="13" x2="15" y2="13"></line>
+                            <line x1="9" y1="17" x2="15" y2="17"></line>
+                        </svg>
+                    </div>
+                    <h2>Comment puis-je vous aider aujourd'hui ?</h2>
+                    <p>Je suis l'assistant IA de TechCorp spécialisé dans l'analyse financière, l'évaluation d'investissements et les concepts économiques. Toutes nos conversations restent chiffrées en local.</p>
+                </div>
+            </section>
+
+            <!-- Chat input form -->
+            <footer class="chat-input-area">
+                <form id="chat-form" class="input-form">
+                    <textarea 
+                        id="user-input" 
+                        placeholder="Posez votre question financière ici... (Entrée pour envoyer, Maj+Entrée pour sauter une ligne)" 
+                        rows="1"
+                        required
+                    ></textarea>
+                    <button type="submit" id="send-btn" disabled>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </form>
+            </footer>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
